@@ -1,7 +1,7 @@
 {
   "id": "mundodonghua",
   "name": "MundoDonghua",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "apiVersion": 31,
   "entry": "plugin.js",
   "icon": "icon.png",
@@ -239,7 +239,7 @@
   },
   "signature": {
     "authorKey": "6693946bd5c56196960959c4b9665fad5094374bcb85ddb282f8bf762c835263",
-    "value": "4518a92b04602343b7c1b3768c397ef3290bbe5914b1246a395db0e94ef75350eef4eee2a075c79bbef20e9ab25fa52cabdd4897068b8ee032c16964a22aae0e"
+    "value": "78c177cb552d9c41ccb7f36d4fde91f9b3a983284900a1f869c5bc03b977c7adeb03cd20651c79e60096362fb5b4bfb93955e93ea5211a8f6e520ffc708d9801"
   },
   "bundles": [
     "xuper-plugin/kino-plugin-kino-resolver"
