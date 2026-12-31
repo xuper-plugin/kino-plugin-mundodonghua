@@ -8,41 +8,43 @@ Plugin de [Kino](https://github.com/kinotvapp/kino-light) para ver **donghua** (
 
 ## Instalar
 
-En Kino: **Ajustes ▸ Plugins ▸ Agregar**, y pega:
+En Kino: **Plugins ▸ Agregar plugins ▸ +** (en la TV, **Ajustes ▸ Plugins ▸ +**), y pega:
 
 ```
 xuper-plugin/kino-plugin-mundodonghua
 ```
 
-Kino pide dos permisos en rojo: *abrir páginas web ocultas para encontrar el video* y *reproducir video desde cualquier servidor que
-indique*. Hacen falta porque algunos servidores del sitio (Filemoon, VOE, StreamP2P) arman su dirección con JavaScript.
+Necesita el plugin **Kino Resolver** (`xuper-plugin/kino-plugin-kino-resolver`), que abre los servidores de video: mientras falte,
+la pantalla muestra el botón para instalarlo y no reproduce nada.
+
+Kino pide tres permisos en rojo: *abrir páginas web ocultas para encontrar el video*, *reproducir video desde cualquier servidor que
+indique* y *conectarse a cualquier servidor público* (solo https, nunca tu red local). Hacen falta porque algunos servidores del sitio (Filemoon, VOE, StreamP2P) arman su dirección con JavaScript.
 
 ## Qué trae
 
-- **Una sección propia** («Donghua») con cuatro pestañas —*Novedades*, *Series*, *Géneros* y *Películas*— y un destacado con la primera carátula.
+- **Una pantalla propia** (se abre desde el botón **Plugins**) con cuatro pestañas —*Novedades*, *Series*, *Géneros* y *Películas*— y un destacado con la primera carátula.
 - **Inicio** con *Nuevos episodios*, *En emisión*, *Donghuas* y *Películas*, cada fila con «Ver más» y páginas.
-- **Categorías**: 24 de los 45 géneros del sitio (Acción, Artes Marciales, Cultivación, Fantasía, Romance…), cada uno con su lista por páginas.
+- **Categorías**: 24 géneros del sitio (Acción, Artes Marciales, Cultivación, Fantasía, Romance…), cada uno con su lista por páginas.
 - **Búsqueda** por título, **ficha** con sinopsis y géneros, **temporadas y episodios**, y **descarga**.
 - **Ajustes ▸ MundoDonghua**: mostrar todo, solo doblados (latino o castellano) o solo subtitulados; **servidor preferido** (se prueba primero); y vaciar la caché.
 - Las carátulas son las del propio sitio, y el icono es su logo (la mascota de Mundo Donghua).
 
 ## Servidores
 
-Cada episodio ofrece hasta cinco servidores, y Kino abre el primero que funcione y deja los demás en el menú **Servidor**:
+Cada episodio ofrece varios servidores: Kino abre el primero que funcione y deja los demás en el menú **Servidor**:
 
 | Servidor | Cómo se abre |
 | --- | --- |
-| VidHidePro y EmbedWish (StreamWish) | peticiones normales, sin navegador |
+| VidHidePro, EmbedWish (StreamWish), Filemoon/ByseSX y VOE | Kino Resolver |
 | Asura | una petición a su lista de reproducción |
-| Filemoon/ByseSX, VOE y StreamP2P | el navegador oculto de Kino (`kino.browser`), como mucho tres páginas por episodio |
+| VGEmbed y StreamP2P | el navegador oculto de Kino (`kino.browser`) |
 
-Los episodios recientes traen VidHidePro y EmbedWish; los antiguos suelen tener solo Filemoon/VOE/VGEmbed, que necesitan el navegador.
-El navegador oculto solo funciona dentro de la app, no en el kit de Node, y nunca resuelve una verificación humana: si un servidor la pide
-(VOE a veces), se salta.
+Lo que Kino Resolver no puede abrir también pasa al navegador oculto, que solo funciona dentro de la app (no en el kit de Node) y nunca
+resuelve una verificación humana: si un servidor la pide, se salta.
 
 ## Límites
 
-- Asura (`mdnemonicplayer.xyz`) está caído hoy (Cloudflare responde 522) y varios enlaces de VOE y VGEmbed ya no existen: el plugin los intenta
+- Asura se cae a veces y varios enlaces de VOE y VGEmbed ya no existen: el plugin los intenta
   y pasa al siguiente.
 - Cada género es una página enorme del sitio (hasta 430 KB); se pide una vez y se reparte en páginas de 24.
 
